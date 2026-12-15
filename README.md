@@ -75,7 +75,7 @@ Report excerpt (SYN-C):
 ## Limitations
 
 - The data is synthetic and seeded. Results say the tooling behaves as specified, not that any real model is sound.
-- The report reads receipts only. It does not re-run a model, so it cannot detect a receipt that is wrong but well formed. The sha256 check proves a dataset file is the one named in the manifest, not that the receipt's k and n were computed from it.
+- The report reads receipts only. It does not re-run a model, so it cannot detect a receipt that is wrong but well formed. The sha256 check shows a dataset file is the one named in the manifest, not that the receipt's k and n were computed from it.
 - Wilson intervals assume independent, identically distributed cases. Clustered or repeated cases make the interval too narrow.
 - A single held-out split gives one backtest. It does not measure drift over time.
 - Floors, the 90 day limit and the gap limit are policy choices in `policy.json`. Different values change verdicts.
