@@ -17,6 +17,12 @@ All data in this repository is SYNTHETIC. No model is called at any point. The s
 
 All data here is synthetic and seeded, and no model is called. The output shows that the tooling builds documents whose numbers trace to the receipts and blocks malformed input as specified. It does not show that any real model is sound, and it is not an attestation of conformity with any regulation. See Limitations.
 
+## Quickstart
+
+```sh
+make test
+```
+
 ## How it works
 
 1. `data/receipts.json` holds systems and eval receipts. `data/manifest.csv` lists datasets with a sha256 each.
