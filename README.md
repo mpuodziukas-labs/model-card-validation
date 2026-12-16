@@ -2,6 +2,28 @@
 
 [![CI](https://github.com/mpuodziukas-labs/model-card-validation/actions/workflows/ci.yml/badge.svg)](https://github.com/mpuodziukas-labs/model-card-validation/actions/workflows/ci.yml)
 
+<!-- if-then:begin sha=fd89c52e -->
+Fails a model card when a rate or freshness check disagrees with its eval receipts.
+
+| if | then | expect |
+|---|---|---|
+| you want to see four planted card and verdict defects each caught and one clean control pass | run `PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -P -m mcv selftest` | exit 0, last lines below |
+
+```text
+defect k_le_n check dropped: caught
+defect freshness check skipped: caught
+defect stated rate copied: caught
+defect below-floor ignored by verdict: caught
+selftest 5/5
+```
+
+| caught | limit |
+|---|---|
+| defect k_le_n check dropped caught; freshness check skipped caught; stated rate copied caught; below-floor ignored by verdict caught; control clean ok; selftest 5/5 | The data is synthetic and seeded. The report reads receipts only and cannot detect a receipt that is wrong but well formed. |
+
+Exit 0 means these checks passed on this repo's own cases. It does not grade any other result.
+<!-- if-then:end -->
+
 Quickstart: `bash scripts/verify.sh` prints `GREEN` (details: [Reproduce](#reproduce)).
 
 Turns machine-readable eval receipts into two Markdown documents:
@@ -75,8 +97,8 @@ Report excerpt (SYN-C):
 ## Tests and selftest
 
 - `tests/` covers each contract check, the policy-driven verdict, and byte-identical output across two runs.
-- A traceability test extracts every number from the generated card and requires it to appear in the receipts, or to equal a rate or Wilson bound recomputed independently from a receipt's k and n. A control with a made-up number must be flagged, so the test cannot pass empty.
-- `python3 -P -m mcv selftest` plants four defects and one clean control: the k-greater-than-n check dropped, the freshness check skipped, the card copying a stated rate, and the verdict ignoring a below-floor metric. Each defect must be caught by its own scenario and the control must stay clean. Output ends with `selftest 5/5`.
+- A traceability test extracts every number from the generated card. Each number must appear in the receipts, or equal a rate or Wilson bound recomputed independently from a receipt's k and n. A control with a made-up number must be flagged, so the test cannot pass empty.
+- `python3 -P -m mcv selftest` plants one clean control and four defects. The defects are the k-greater-than-n check dropped, the freshness check skipped, the card copying a stated rate, and the verdict ignoring a below-floor metric. Each defect must be caught by its own scenario and the control must stay clean. Output ends with `selftest 5/5`.
 
 ## Limitations
 
