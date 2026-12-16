@@ -98,7 +98,7 @@ Report excerpt (SYN-C):
 
 - `tests/` covers each contract check, the policy-driven verdict, and byte-identical output across two runs.
 - A traceability test extracts every number from the generated card. Each number must appear in the receipts, or equal a rate or Wilson bound recomputed independently from a receipt's k and n. A control with a made-up number must be flagged, so the test cannot pass empty.
-- `python3 -P -m mcv selftest` plants one clean control and four defects. The defects are the k-greater-than-n check dropped, the freshness check skipped, the card copying a stated rate, and the verdict ignoring a below-floor metric. Each defect must be caught by its own scenario and the control must stay clean. Output ends with `selftest 5/5`.
+- `PYTHONPATH=src python3 -P -m mcv selftest` plants one clean control and four defects. The defects are the k-greater-than-n check dropped, the freshness check skipped, the card copying a stated rate, and the verdict ignoring a below-floor metric. Each defect must be caught by its own scenario and the control must stay clean. Output ends with `selftest 5/5`.
 
 ## Limitations
 
